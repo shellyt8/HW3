@@ -117,7 +117,12 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for (int i = 0; i <= getDegree(); i++)
+		{
+			result += Math.pow(x, i) * getCoefficient(i);
+		}
+		return result;
 	}
 
 	/*
