@@ -88,7 +88,13 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		int degree = Math.max(getDegree(), polynomial.getDegree());
+		double[] sum = new double[degree + 1];
+		for (int i = 0; i <= degree; i++)
+		{
+			sum[i] = this.coefficient[i] + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(sum);
 	}
 
 	/*
@@ -98,7 +104,12 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		double[] mul = new double[this.coefficient.length];
+		for (int i = 0; i < this.coefficient.length; i++)
+		{
+			mul[i] = this.coefficient[i] * a;
+		}
+		return new Polynomial(mul);
 	}
 
 	/*
