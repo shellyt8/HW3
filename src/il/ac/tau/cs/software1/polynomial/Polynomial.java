@@ -92,7 +92,7 @@ public class Polynomial {
 		double[] sum = new double[degree + 1];
 		for (int i = 0; i <= degree; i++)
 		{
-			sum[i] = this.coefficient[i] + polynomial.getCoefficient(i);
+			sum[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
 		return new Polynomial(sum);
 	}
