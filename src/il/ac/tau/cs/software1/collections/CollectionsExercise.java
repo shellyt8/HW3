@@ -1,9 +1,13 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
 
 public class CollectionsExercise {
 
@@ -54,7 +58,23 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> result = new ArrayList<>(lst);
+		Collections.sort(result, new CosReminderComperator(p));
+		return result;
+	}
+
+
+	private static class CosReminderComperator implements Comparator<Integer> {
+		private int p;
+
+		public CosReminderComperator(int p)
+		{
+			this.p = p;
+		}
+
+		public int compare(Integer a, Integer b)
+		{
+			return Double.compare(Math.cos(a % p), Math.cos(b % p));
+		}	
 	}
 }
