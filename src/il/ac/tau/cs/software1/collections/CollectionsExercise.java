@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,7 +13,39 @@ public class CollectionsExercise {
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		// TODO: implement
-		return null;
+		Map<Character, Map<String, Integer>> counts = new HashMap<>();
+		Map<Character, Integer> result = new HashMap<>();
+
+		for (Map<Character, Set<String>> dict : mapsList)
+		{
+			for (Character c : dict.keySet())
+			{
+				if (!counts.containsKey(c)) {
+					counts.put(c, new HashMap<>());
+				}
+				if (!result.containsKey(c)) {
+					result.put(c, 0);
+				}
+
+				Map<String, Integer> stringCounts = counts.get(c);
+				Set<String> strings = dict.get(c);
+
+				for (String s : strings)
+				{
+					int newCount = 1;
+					if (stringCounts.containsKey(s)) {
+						newCount = stringCounts.get(s) + 1;
+					}
+					stringCounts.put(s, newCount);
+
+					if (newCount > result.get(c)) {
+						result.put(c, newCount);
+					}
+				}
+			}
+		}
+
+		return result;
 	}
 
 	/*
